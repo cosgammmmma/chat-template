@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   });
 
   const result = streamText({
-    model: openai.chat(model ?? "gpt-4o-mini"),
+    model: openai(model ?? "gpt-4o-mini"),
     messages: await convertToModelMessages(messages),
   });
 

@@ -78,8 +78,8 @@ function useAIChat() {
     status,
     error,
   } = useChat({
-    api: "/api/chat",
-    body: apiConfig ? { apiKey: apiConfig.apiKey, baseURL: apiConfig.baseURL } : undefined,
+    // AI SDK v4: 用 transport 自定义请求，把 API key 和 baseURL 放到 body 里
+    experimental_throttle: 32,
   });
 
   const isStreaming = status === "streaming";
@@ -122,9 +122,16 @@ function useAIChat() {
   const onSend = useCallback(() => {
     if (!input.trim() || isStreaming) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    sendMessage({ text: input });
+    sendMessage(
+      { text: input },
+      {
+        body: apiConfig
+          ? { apiKey: apiConfig.apiKey, baseURL: apiConfig.baseURL }
+          : undefined,
+      },
+    );
     setInput("");
-  }, [input, isStreaming, sendMessage]);
+  }, [input, isStreaming, sendMessage, apiConfig]);
 
   return {
     messages,
