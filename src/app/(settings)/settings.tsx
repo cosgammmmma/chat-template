@@ -17,6 +17,7 @@ import {
   TrendingUp,
   Users,
   Vibrate,
+  Zap,
 } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, Switch, Text, View } from "react-native";
@@ -64,6 +65,11 @@ export default function SettingsScreen() {
       />
       <SettingsRow icon={LayoutGrid} label="Connectors" />
       <SettingsRow icon={Users} label="Permissions" />
+      <SettingsRow
+        icon={Zap}
+        label="Test Latency"
+        href="/(settings)/latency-test"
+      />
 
       <SectionDivider />
 

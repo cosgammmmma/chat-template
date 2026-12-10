@@ -74,6 +74,12 @@ export default function SettingsLayout() {
           title: "API Configuration",
         }}
       />
+      <Stack.Screen
+        name="latency-test"
+        options={{
+          title: "Test Latency",
+        }}
+      />
     </Stack>
   );
 }

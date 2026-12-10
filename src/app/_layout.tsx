@@ -23,33 +23,8 @@ import { Uniwind, useCSSVariable } from "uniwind";
 
 const GLASS = isLiquidGlassAvailable();
 const IS_ANDROID = process.env.EXPO_OS === "android";
-const MODELS = [
-  {
-    id: "gpt-4o",
-    label: "GPT-4o",
-    subtitle: "Most capable for ambitious work",
-  },
-  {
-    id: "gpt-4o-mini",
-    label: "GPT-4o Mini",
-    subtitle: "Most efficient for everyday tasks",
-  },
-  {
-    id: "gpt-4-turbo",
-    label: "GPT-4 Turbo",
-    subtitle: "Fastest for quick answers",
-  },
-] as const;
-
-const MORE_MODELS = [
-  { id: "claude-sonnet-4-5", label: "Claude Sonnet 4.5" },
-  { id: "claude-opus-4-5", label: "Claude Opus 4.5" },
-  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro" },
-  { id: "deepseek-v4", label: "DeepSeek V4" },
-  { id: "kimi-k3", label: "Kimi K3" },
-] as const;
-
-const ALL_MODELS = [...MODELS, ...MORE_MODELS];
+// 模型列表现在由 ModelProvider 动态管理，从 API 拉取
+// 硬编码列表已移到 model-context.tsx 作为 fallback
 
 function ThemeProvider(props: { children: React.ReactNode }) {
   const colorScheme = useColorScheme();
@@ -70,7 +45,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <KeyboardProvider>
-        <ModelProvider models={ALL_MODELS}>
+        <ModelProvider>
           <DrawerProvider>
             <RootDrawer />
           </DrawerProvider>
