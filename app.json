@@ -1,19 +1,25 @@
 {
   "expo": {
-    "name": "chat",
-    "slug": "chat",
+    "name": "AI Chat",
+    "slug": "ai-chat-agent",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "chat",
+    "scheme": "aichat",
     "userInterfaceStyle": "automatic",
     "ios": {
       "infoPlist": {
         "UIViewControllerBasedStatusBarAppearance": true,
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "bundleIdentifier": "com.cosgammmma.aichat"
     },
     "android": {
-      "predictiveBackGestureEnabled": false
+      "package": "com.cosgammmma.aichat",
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
     },
     "web": {
       "output": "server"

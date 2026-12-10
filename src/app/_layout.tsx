@@ -25,26 +25,28 @@ const GLASS = isLiquidGlassAvailable();
 const IS_ANDROID = process.env.EXPO_OS === "android";
 const MODELS = [
   {
-    id: "opus-4.6",
-    label: "Opus 4.6",
+    id: "gpt-4o",
+    label: "GPT-4o",
     subtitle: "Most capable for ambitious work",
   },
   {
-    id: "sonnet-4.6",
-    label: "Sonnet 4.6",
+    id: "gpt-4o-mini",
+    label: "GPT-4o Mini",
     subtitle: "Most efficient for everyday tasks",
   },
   {
-    id: "haiku-4.5",
-    label: "Haiku 4.5",
+    id: "gpt-4-turbo",
+    label: "GPT-4 Turbo",
     subtitle: "Fastest for quick answers",
   },
 ] as const;
 
 const MORE_MODELS = [
-  { id: "opus-4.5", label: "Opus 4.5" },
-  { id: "opus-3", label: "Opus 3" },
-  { id: "sonnet-4.5", label: "Sonnet 4.5" },
+  { id: "claude-sonnet-4-5", label: "Claude Sonnet 4.5" },
+  { id: "claude-opus-4-5", label: "Claude Opus 4.5" },
+  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro" },
+  { id: "deepseek-v4", label: "DeepSeek V4" },
+  { id: "kimi-k3", label: "Kimi K3" },
 ] as const;
 
 const ALL_MODELS = [...MODELS, ...MORE_MODELS];

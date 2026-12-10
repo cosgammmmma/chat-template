@@ -17,10 +17,13 @@ import {
 import { Icon } from "@/components/icon";
 import { MainHeader } from "@/components/main-header";
 import { useChat } from "@ai-sdk/react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import { Link } from "expo-router";
 import { Plus } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+const API_CONFIG_KEY = "@api_config";
 
 const USE_MOCK = process.env.EXPO_PUBLIC_MOCK_AI === "1";
 
@@ -59,15 +62,25 @@ function getTextFromParts(
 
 function useAIChat() {
   const [input, setInput] = useState("");
+  const [apiConfig, setApiConfig] = useState<{ apiKey: string; baseURL: string } | null>(null);
   const streamingStore = useMemo(() => createStreamingStore(), []);
   const prevStreamingTextRef = useRef("");
+
+  useEffect(() => {
+    AsyncStorage.getItem(API_CONFIG_KEY).then((json) => {
+      if (json) setApiConfig(JSON.parse(json));
+    });
+  }, []);
 
   const {
     messages: uiMessages,
     sendMessage,
     status,
     error,
-  } = useChat();
+  } = useChat({
+    api: "/api/chat",
+    body: apiConfig ? { apiKey: apiConfig.apiKey, baseURL: apiConfig.baseURL } : undefined,
+  });
 
   const isStreaming = status === "streaming";
 

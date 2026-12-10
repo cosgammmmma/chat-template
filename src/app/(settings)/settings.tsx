@@ -7,6 +7,7 @@ import {
   CircleDollarSign,
   CircleUser,
   Globe,
+  Key,
   LayoutGrid,
   Link2,
   LogOut,
@@ -55,6 +56,11 @@ export default function SettingsScreen() {
         icon={SlidersHorizontal}
         label="Capabilities"
         href="/(settings)/capabilities"
+      />
+      <SettingsRow
+        icon={Key}
+        label="API Configuration"
+        href="/(settings)/api-config"
       />
       <SettingsRow icon={LayoutGrid} label="Connectors" />
       <SettingsRow icon={Users} label="Permissions" />
